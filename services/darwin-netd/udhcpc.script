@@ -1,0 +1,91 @@
+#!/bin/busybox sh
+# SPDX-License-Identifier: MIT
+# udhcpc lease hook for Cambium (wired en* + wireless en*).
+set -u
+bb=/bin/busybox
+state_dir=/run/darwin-net
+$bb mkdir -p "$state_dir"
+# A name may already refer to the next device when an old client exits.
+if [ -n "${DARWIN_IFINDEX:-}" ]; then
+    read -r live_index < "/sys/class/net/$interface/ifindex" || exit 0
+    [ "$live_index" = "$DARWIN_IFINDEX" ] || exit 0
+fi
+
+is_wifi=0
+if [ -d "/sys/class/net/$interface/phy80211" ] || [ -d "/sys/class/net/$interface/wireless" ]; then
+    is_wifi=1
+fi
+metric=100
+[ "$is_wifi" = 0 ] || metric=200
+
+mgmt_prefix=${DARWIN_MGMT_SUBNET_PREFIX:-10.254.211.}
+
+case "${1:-}" in
+    deconfig)
+        # udhcpc also calls this at startup. Only undo a published lease
+        # owned by this interface generation, leaving other addresses intact.
+        lease=$state_dir/lease.$interface
+        [ -f "$lease" ] || exit 0
+        lease_index= lease_ip= lease_gw=
+        while IFS= read -r field; do
+            case "$field" in
+                IFINDEX=*) lease_index=${field#*=} ;;
+                IP=*) lease_ip=${field#*=} ;;
+                ROUTER=*) lease_gw=${field#*=} ;;
+            esac
+        done < "$lease"
+        [ "$lease_index" = "${DARWIN_IFINDEX:-}" ] || exit 0
+        if [ -n "$lease_ip" ]; then
+            case "$lease_ip" in "$mgmt_prefix"*) metric=500 ;; esac
+            if [ -n "$lease_gw" ]; then
+                $bb ip -4 route del default via "$lease_gw" dev "$interface" metric "$metric" 2>/dev/null || :
+            fi
+            address=$($bb ip -4 addr show dev "$interface" | $bb awk -v ip="$lease_ip" '
+                $1 == "inet" && index($2, ip "/") == 1 {print $2; exit}')
+            if [ -n "$address" ]; then
+                $bb ip -4 addr del "$address" dev "$interface" || exit 1
+            fi
+        fi
+        $bb rm -f "$lease"
+        ;;
+    bound|renew)
+        case "${ip:-}" in
+            "$mgmt_prefix"*) metric=500 ;;
+        esac
+        mask=${subnet:-255.255.255.0}
+        if [ -n "${broadcast:-}" ]; then
+            $bb ifconfig "$interface" "$ip" netmask "$mask" broadcast "$broadcast" up
+        else
+            $bb ifconfig "$interface" "$ip" netmask "$mask" up
+        fi
+        if [ -n "${router:-}" ]; then
+            for gw in $router; do
+                $bb ip route replace default via "$gw" dev "$interface" metric "$metric" 2>/dev/null ||
+                    $bb route add default gw "$gw" dev "$interface" metric "$metric" 2>/dev/null || true
+                break
+            done
+        fi
+        first_gw=""
+        for gw in ${router:-}; do
+            first_gw=$gw
+            break
+        done
+        # A concurrent snapshot sees either the old lease or the complete renewal.
+        lease=$state_dir/.lease.$interface.$$
+        $bb cat > "$lease" <<EOF || exit 1
+IFACE=$interface
+IFINDEX=${DARWIN_IFINDEX:-}
+IS_WIFI=$is_wifi
+IP=$ip
+SUBNET=$mask
+ROUTER=$first_gw
+DNS="${dns:-}"
+DOMAIN="${domain:-}"
+EOF
+        $bb mv -f "$lease" "$state_dir/lease.$interface" || exit 1
+        ;;
+    *) exit 0 ;;
+esac
+: > "$state_dir/scutil.dirty"
+$bb rm -f "$state_dir/scutil.synced"
+exit 0

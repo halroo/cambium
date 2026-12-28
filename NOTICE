@@ -1,0 +1,68 @@
+Cambium — source attribution and local adaptations
+
+Linux
+  Linux contributors, v7.3.5. See linux/COPYING, linux/CREDITS,
+  linux/LICENSES/ and each source file. The fork adds Darwin ABI entry,
+  process and VM integration, IPC, filesystem, device and GPU support.
+  The Linux-derived files in linux/darwin/ identify their original paths.
+  Generated Unicode data retains the Unicode, Inc. notice and Unicode-3.0.
+
+APFS
+  linux/fs/apfs/ is adapted from Ernesto A. Fernández and contributors,
+  https://github.com/linux-apfs/linux-apfs-rw at ddaa3d88d19bb5b15c5ba4e5f1d865109db7d8f6.
+  See fs/apfs/LICENSE and dated changes in the files. Keep Apple Inc.'s
+  BSD-3-Clause notices in lzfse/ and Corellium LLC's notices in
+  libzbitmap.c, libzbitmap.h, compress.c and snapshot.c (Ernesto A.
+  Fernández, https://github.com/eafer/libzbitmap).
+
+Apple hardware drivers
+  linux/drivers/platform/x86/apple-bce/ builds on the GPL-2.0+ BCE work
+  by Paul Pawlowski (MrARM) and contributors, submitted by Aditya Garg.
+  https://www.spinics.net/lists/linux-staging/msg31304.html
+  This fork integrates it under platform/x86 with local device support.
+  SMC core, ACPI, watchdog, sensor, GPIO and power supply development
+  incorporates Atharva Tiwari's series, The Asahi Linux Contributors'
+  RTKit and macsmc drivers, and applesmc PIO by Nicolas Boichat and
+  Henrik Rydberg; Intel Apple backlight updates adapt apple_bl.c
+  (Red Hat, Nicolas Boichat, Felipe Alfaro Solana and Julien BLACHE).
+  Local changes include x86 ACPI platform integration, sensor probing,
+  power/backlight coordination and watchdog handling. See
+  drivers/mfd/macsmc-core.c, drivers/soc/apple/,
+  drivers/platform/x86/macsmc-acpi.c, drivers/watchdog/macsmc_wdt.c,
+  drivers/hwmon/macsmc-hwmon.c, drivers/gpio/gpio-macsmc.c,
+  drivers/power/supply/macsmc-power.c, drivers/video/backlight/apple_bl.c
+  and include/linux/mfd/macsmc.h in the kernel tree.
+  https://lkml.iu.edu/2612.0/12005.html
+  https://lkml.iu.edu/2612.0/12007.html
+  https://lkml.iu.edu/2612.0/12008.html
+
+Graphics
+  https://github.com/steelbrain/reims-vgpu at c8d1416fb76c9691df42765e8a6610e2d8111ff7
+  https://github.com/steelbrain/metal2vulkan at 1d75f200c12d139ebdf0ed71e0e1db5debbe4f61
+  The forks adapt the in-process renderer, memory sharing and display path.
+  Retain both LICENSE files and companion license texts.
+  SPIR-V tables and headers retain The Khronos Group Inc. MIT notices.
+  See the metal2vulkan validation crate's corpus/README.md for generated
+  inputs and capture rules.
+
+Coexistence Tools & Bootloader
+  Release bundle builds fetch and cross-compile e2fsprogs v1.47.2 by
+  Theodore Ts'o and contributors (https://git.kernel.org/pub/scm/fs/ext2/e2fsprogs.git;
+  GPL-2.0, LGPL-2.0, BSD-3-Clause and MIT notices in e2fsprogs NOTICE).
+  Standalone UEFI boot media aggregate GNU GRUB 2 by the Free Software
+  Foundation, Inc. (https://www.gnu.org/software/grub/, GPL-3.0-or-later;
+  see LICENSES/GPL-3.0.txt in assembled bundles).
+  Broadcom Wi-Fi firmware filename mapping follows the t2linux/wiki
+  naming specification (https://github.com/t2linux/wiki at
+  11fc0a8d8cfb61affd0cb9d1ac245c1b6c16d3cd, MIT License: Copyright (c)
+  t2linux contributors; permission is hereby granted, free of charge, to
+  deal in the Software without restriction, subject to preserving the
+  copyright and permission notice, provided "AS IS" without warranty).
+
+Firmware Packaging
+  This source repository distributes no hardware firmware or calibration
+  binaries. Bundle builds stage redistributable Debian non-free-firmware
+  and wireless-regdb packages declared in tools/driver-firmware-debian.json
+  and carry each package's upstream copyright and license texts under
+  LICENSES/debian-firmware/; Apple-proprietary Wi-Fi blobs remain strictly
+  on the user's own Mac and are never redistributed.

@@ -1,0 +1,19 @@
+{
+  "rust_toolchain": "nightly-2026-11-03",
+  "rust_target": "x86_64-unknown-linux-gnu",
+  "reims": {
+    "path": "reims-vgpu",
+    "fork": "../cambium-reims-graphics.git",
+    "upstream": "https://github.com/steelbrain/reims-vgpu.git",
+    "upstream_base": "c8d1416fb76c9691df42765e8a6610e2d8111ff7",
+    "snapshot_base": "fc2b2dc74c057096008a311cb5a2eedbb1f3dd73"
+  },
+  "metal2vulkan": {
+    "path": "metal2vulkan",
+    "fork": "../cambium-metal2vulkan.git",
+    "upstream": "https://github.com/steelbrain/metal2vulkan.git",
+    "upstream_base": "1d75f200c12d139ebdf0ed71e0e1db5debbe4f61",
+    "snapshot_base": "da3b3a47e486dd83ebcec307b43bee71d2969d21"
+  },
+  "linux_baseline_commit": "af357bec6856f98e982291f6a74f1b2c13109993"
+}

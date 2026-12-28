@@ -1,0 +1,109 @@
+{
+  "distribution": "Debian trixie",
+  "repository": "https://deb.debian.org/debian",
+  "packages": [
+    {
+      "name": "firmware-amd-graphics",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-amd-graphics_20250410-2_all.deb",
+      "bytes": 15087716,
+      "sha256": "22fa89a699044d92e54c9a3b6d737da4f474245fa2001d3cbc039b74d56ac933",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-atheros",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-atheros_20250410-2_all.deb",
+      "bytes": 29474828,
+      "sha256": "8387a45e9307052858185620ab30efebbf9660b072d6c8309673bf112e291f35",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-brcm80211",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-brcm80211_20250410-2_all.deb",
+      "bytes": 5379304,
+      "sha256": "266cc703e2299f5253fd1ff9a1fd625d85a2c8e5a88b1a65fcc190ac384ce3d7",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-intel-graphics",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-graphics_20250410-2_all.deb",
+      "bytes": 6419104,
+      "sha256": "253d624068b361cfbc43c88b64ec0904fd14de1b704f89bdbe457a2e7edba2dc",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-intel-misc",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-intel-misc_20250410-2_all.deb",
+      "bytes": 1868120,
+      "sha256": "90c04a9fc6443f834290b8c3e51d12a95ece465e83aabe4cd32343be7aee768f",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-iwlwifi",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-iwlwifi_20250410-2_all.deb",
+      "bytes": 16693476,
+      "sha256": "ec0e18c0214abb1402b244c41e8f6769ffb3f4d75486536c007c5bef95f08cf5",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-mediatek",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-mediatek_20250410-2_all.deb",
+      "bytes": 19598740,
+      "sha256": "957f82d72d413f4577f45bfad03237b1dd6f8693eddc226ac452f9c5d4187012",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-misc-nonfree",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-misc-nonfree_20250410-2_all.deb",
+      "bytes": 4330568,
+      "sha256": "351924ccf5fe3ec5c3e68ae1b283baf6b1674cedca07b0ebf0014c74faba43df",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-nvidia-graphics",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-nvidia-graphics_20250410-2_all.deb",
+      "bytes": 39481748,
+      "sha256": "1ec5cf5a9532e1b93bd927c8085c4026abb61cd40ef899785de0fa7d37f49643",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "firmware-realtek",
+      "version": "20250410-2",
+      "architecture": "all",
+      "filename": "pool/non-free-firmware/f/firmware-nonfree/firmware-realtek_20250410-2_all.deb",
+      "bytes": 2859648,
+      "sha256": "925755a9b0891c7dc39bbb73d28ab8f7193d37303b5022e8bc9d458b9b4aaa4e",
+      "component": "non-free-firmware"
+    },
+    {
+      "name": "wireless-regdb",
+      "version": "2026.09.03-1~deb13u1",
+      "architecture": "all",
+      "filename": "pool/main/w/wireless-regdb/wireless-regdb_2026.09.03-1~deb13u1_all.deb",
+      "bytes": 12548,
+      "sha256": "a38e446ad81bc015c15d99e17af6c76ad1bafe507d2f28b869cbbbba86f94d55",
+      "component": "main",
+      "firmware_members": {
+        "regulatory.db-upstream": "regulatory.db",
+        "regulatory.db.p7s-upstream": "regulatory.db.p7s"
+      }
+    }
+  ]
+}
